@@ -21,6 +21,7 @@ import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
 import org.jsoup.select.NodeVisitor
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 
@@ -48,7 +49,7 @@ internal object HtmlPdfWriter {
             output.documentInformation.title = title
             // Bound native page buffers while sharing embedded fonts across pages in a batch.
             for (pages in pageSlices(textLayout(text, paint)).chunked(PAGES_PER_BATCH)) {
-                PDDocument.load(renderLayers(pages, paint)).use { batch ->
+                PDDocument.load(ByteArrayInputStream(renderLayers(pages, paint))).use { batch ->
                     appendLayers(output, batch)
                 }
             }
