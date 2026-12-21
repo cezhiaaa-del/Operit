@@ -126,6 +126,8 @@ fun OperitTheme(content: @Composable () -> Unit) {
     val statusBarHidden = themeSnapshot.statusBarHidden
     val useBackgroundBlur = themeSnapshot.useBackgroundBlur
     val backgroundBlurRadius = themeSnapshot.backgroundBlurRadius
+    val globalGlassEnabled = themeSnapshot.globalGlassEnabled
+    val globalGlassAlpha = themeSnapshot.globalGlassAlpha.coerceIn(0.1f, 1f)
     val useCustomFont = themeSnapshot.useCustomFont
     val fontType = themeSnapshot.fontType
     val systemFontName = themeSnapshot.systemFontName
@@ -488,21 +490,23 @@ fun OperitTheme(content: @Composable () -> Unit) {
             }
 
             if (useBackgroundImage && backgroundImageUri != null) {
+                val surfaceAlpha = if (globalGlassEnabled) globalGlassAlpha else 1f
+                val containerAlpha = if (globalGlassEnabled) (globalGlassAlpha * 0.85f).coerceAtLeast(0.05f) else 1f
                 MaterialTheme(
                     colorScheme =
                         colorScheme.copy(
-                            surface = colorScheme.surface.copy(alpha = 1f),
-                            surfaceVariant = colorScheme.surfaceVariant.copy(alpha = 1f),
-                            background = colorScheme.background.copy(alpha = 1f),
-                            surfaceContainer = colorScheme.surfaceContainer.copy(alpha = 1f),
+                            surface = colorScheme.surface.copy(alpha = surfaceAlpha),
+                            surfaceVariant = colorScheme.surfaceVariant.copy(alpha = surfaceAlpha),
+                            background = colorScheme.background.copy(alpha = surfaceAlpha),
+                            surfaceContainer = colorScheme.surfaceContainer.copy(alpha = containerAlpha),
                             surfaceContainerHigh =
-                                colorScheme.surfaceContainerHigh.copy(alpha = 1f),
+                                colorScheme.surfaceContainerHigh.copy(alpha = containerAlpha),
                             surfaceContainerHighest =
-                                colorScheme.surfaceContainerHighest.copy(alpha = 1f),
+                                colorScheme.surfaceContainerHighest.copy(alpha = containerAlpha),
                             surfaceContainerLow =
-                                colorScheme.surfaceContainerLow.copy(alpha = 1f),
+                                colorScheme.surfaceContainerLow.copy(alpha = containerAlpha),
                             surfaceContainerLowest =
-                                colorScheme.surfaceContainerLowest.copy(alpha = 1f),
+                                colorScheme.surfaceContainerLowest.copy(alpha = containerAlpha),
                         ),
                     typography = customTypography,
                     content = content,
